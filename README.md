@@ -1,16 +1,17 @@
+
 # Project 36 – SIEM Dashboard Setup
 
 ## Project Overview
 
 This project demonstrates the setup of a Security Information and Event Management (SIEM) solution using **Splunk Enterprise**.
 
-The objective is to collect and analyze Linux SSH authentication logs, identify failed login attempts, monitor authentication activity, and configure an alert for repeated failed login attempts.
+The objective is to ingest and analyze Linux SSH authentication logs, identify failed login attempts, monitor authentication activity, visualize security events through a dashboard, and configure an alert to detect repeated failed login attempts.
 
 ## Tools and Technologies
 
 - Splunk Enterprise 10.9.0.3
-- Ubuntu 24.04 LTS (WSL2)
-- Linux authentication logs
+- Ubuntu 24.04.5 LTS (WSL2)
+- Linux SSH Authentication Logs
 - Search Processing Language (SPL)
 - Windows 11
 
@@ -20,41 +21,62 @@ The objective is to collect and analyze Linux SSH authentication logs, identify 
 - Search and analyze authentication events.
 - Identify failed login attempts and their source IP addresses.
 - Monitor successful and failed login activity.
-- Build a security monitoring dashboard.
-- Configure an alert for repeated failed login attempts.
+- Create a security monitoring dashboard.
+- Configure and test an alert for repeated failed login attempts.
 
 ## Implementation
 
 ### 1. Log Ingestion
 
-Imported simulated Linux SSH authentication logs into Splunk.
+Imported simulated Linux SSH authentication log files into Splunk Enterprise.
+
+**Ingestion configuration:**
 
 - Index: `main`
 - Sourcetype: `linux_secure`
 - Host: `ubuntu-lab`
 
-### 2. Failed Login Analysis
+The log files were ingested and verified using Splunk Search & Reporting.
 
-Extracted usernames and source IP addresses from failed SSH authentication events using SPL and identified repeated login failures.
+### 2. Authentication Log Analysis
 
-### 3. SIEM Dashboard
+Used Splunk Search Processing Language (SPL) to analyze authentication events.
 
-Created a Security Monitoring Dashboard containing four panels:
+The analysis included:
+
+- Retrieving authentication events.
+- Identifying failed login attempts by source IP address.
+- Identifying usernames associated with failed login attempts.
+- Summarizing successful and failed login activity.
+- Monitoring authentication activity trends over time.
+
+The SPL queries are available in the `SPL_Queries` folder.
+
+### 3. SIEM Dashboard Development
+
+Created a **Security Monitoring Dashboard** in Splunk Enterprise with four visualization panels:
 
 1. Failed Login Attempts by Source IP
 2. Authentication Activity Trends
 3. Login Activity Summary
 4. Top Failed Login Users
 
-### 4. Alert Configuration
+The dashboard provides a consolidated view of authentication activity and failed login patterns.
 
-Configured a real-time alert named **Multiple Failed Login Attempts**.
+### 4. Real-Time Alert Configuration
 
-- Condition: Three or more failed login attempts from a source IP.
-- Severity: Medium.
-- Trigger action: Add to Triggered Alerts.
+Configured a real-time Splunk alert named **Multiple Failed Login Attempts**.
 
-The alert was tested using simulated authentication events, and its trigger results were verified in Splunk.
+**Alert configuration:**
+
+- Alert name: Multiple Failed Login Attempts
+- Detection condition: Three or more failed login attempts from a source IP.
+- Alert type: Real-time
+- Trigger condition: Number of results greater than zero within one minute.
+- Severity: Medium
+- Trigger action: Add to Triggered Alerts
+
+Tested the alert using simulated authentication events and verified the trigger history and alert results in Splunk.
 
 ## Repository Structure
 
@@ -63,8 +85,13 @@ Project-36-SIEM-Dashboard/
 │
 ├── README.md
 │
+├── Project_Report.md
+│
 ├── Sample_Logs/
 │   └── auth_events.log
+│
+├── SPL_Queries/
+│   └── siem_queries.spl
 │
 └── Screenshots/
     ├── 01_Log_Ingestion.png
@@ -75,32 +102,36 @@ Project-36-SIEM-Dashboard/
     └── 06_Real_Time_Alert_Trigger_Results.png
 ```
 
-## Screenshots
+## Screenshots and Evidence
 
-The `Screenshots` folder contains evidence of:
+The `Screenshots` folder contains six screenshots documenting the project implementation:
 
-- Log ingestion into Splunk.
-- Failed login analysis.
-- Security monitoring dashboard.
-- Alert configuration.
-- Alert trigger history.
-- Real-time alert trigger results.
+1. Log ingestion into Splunk.
+2. Failed login analysis by source IP.
+3. Security monitoring dashboard with four panels.
+4. Real-time alert configuration.
+5. Alert trigger history.
+6. Verified real-time alert trigger results.
 
 ## Key Learnings
 
-- Understanding SIEM concepts and log monitoring.
+Through this project, I gained practical experience in:
+
+- Understanding SIEM concepts and security log monitoring.
 - Ingesting and searching Linux authentication logs.
-- Writing SPL queries for security event analysis.
+- Writing SPL queries for authentication event analysis.
+- Extracting usernames and source IP addresses using regular expressions.
 - Identifying repeated failed login attempts.
-- Creating dashboards for authentication monitoring.
-- Configuring and testing real-time alerts.
+- Creating security monitoring dashboards.
+- Configuring and testing real-time alerts in Splunk.
 
-## Note
+## Note on Test Data
 
-All authentication events used in this project are simulated lab data created for learning and demonstration purposes. They do not represent actual attacks or unauthorized access attempts.
+All authentication events used in this project are simulated lab data created for learning and demonstration purposes. The failed login events represent controlled test scenarios and do not indicate actual attacks or unauthorized access attempts.
 
 ## Author
 
 **Theerpula Sai Pravalika**
 
-GitHub: https://github.com/theerpulapravalika3-oss
+GitHub: [theerpulapravalika3-oss](https://github.com/theerpulapravalika3-oss)
+
